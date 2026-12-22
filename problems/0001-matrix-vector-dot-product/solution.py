@@ -1,14 +1,13 @@
+import numpy as np
+
+
 def matrix_dot_vector(a: list[list[int | float]], b: list[int | float]) -> list[int | float]:
-    # Return -1 if the matrix is empty or column count doesn't match vector length
-    if not a or len(a[0]) != len(b):
+    # Return a list where each element is the dot product of a row of 'a' with 'b'.
+    # If the number of columns in 'a' does not match the length of 'b', return -1.
+    arr_a = np.asarray(a)
+    arr_b = np.asarray(b)
+
+    if arr_a.ndim != 2 or arr_b.ndim != 1 or arr_a.shape[1] != arr_b.shape[0]:
         return -1
 
-    result = []
-    for row in a:
-        # Ensure jagged matrices are caught if rows vary in length
-        if len(row) != len(b):
-            return -1
-        row_dot = sum(x * y for x, y in zip(row, b))
-        result.append(row_dot)
-
-    return result
+    return (arr_a @ arr_b).tolist()
